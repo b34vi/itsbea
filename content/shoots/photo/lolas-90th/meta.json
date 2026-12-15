@@ -1,0 +1,31 @@
+{
+ "title": "Lola’s 90th",
+ "source_url": "https://app.notion.com/p/29829baf0e1d4dc3a01ebf4a3bb7bfd8",
+ "properties": {
+  "Background": "Flowers by Ivan Bernas<br />Lights by Denise Bernas"
+ },
+ "images": [
+  {
+   "file": "01.webp",
+   "original_name": "IMG_9368.jpg"
+  },
+  {
+   "file": "02.webp",
+   "original_name": "IMG_9358.jpg"
+  },
+  {
+   "file": "03.webp",
+   "original_name": "IMG_9396.jpg"
+  },
+  {
+   "file": "04.webp",
+   "original_name": "IMG_9431.jpg"
+  }
+ ],
+ "skipped": [
+  "IMG_9369.jpg",
+  "IMG_9425.jpg",
+  "IMG_9374.jpg"
+ ],
+ "embeds": []
+}
