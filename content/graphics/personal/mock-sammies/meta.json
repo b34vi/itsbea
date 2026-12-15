@@ -1,0 +1,26 @@
+{
+ "title": "Mock Sammies",
+ "source_url": "https://app.notion.com/p/7ae9b48d4e8c41be901123116f31d0bf",
+ "properties": {
+  "Remarks": "Personal project I did of a mock brand of ice cream sandwiches. The sammies themselves are collages of different stock photos put together to be made to look like single products."
+ },
+ "images": [
+  {
+   "file": "01.webp",
+   "original_name": "Screenshot_2024-04-04_at_8.42.48_PM.png"
+  },
+  {
+   "file": "02.webp",
+   "original_name": "BS_03.jpg"
+  },
+  {
+   "file": "03.webp",
+   "original_name": "BS_01.jpg"
+  }
+ ],
+ "skipped": [
+  "MG_01.jpg (page position 2): tool returned inline only, not saved",
+  "s_01.jpg (page position 4): tool returned inline only, not saved"
+ ],
+ "embeds": []
+}
