@@ -1,0 +1,30 @@
+{
+ "title": "Elbi accdg. to: JR Despi",
+ "source_url": "https://app.notion.com/p/cbf1e3980ced4b83b41e51fd0e13039b",
+ "properties": {
+  "Background": ""
+ },
+ "images": [
+  {
+   "file": "01.webp",
+   "original_name": "Screenshot_2024-07-07_at_1.43.17_AM.png"
+  },
+  {
+   "file": "02.webp",
+   "original_name": "Screenshot_2024-07-07_at_1.43.31_AM.png"
+  },
+  {
+   "file": "03.webp",
+   "original_name": "Screenshot_2024-07-07_at_1.43.48_AM.png"
+  },
+  {
+   "file": "04.webp",
+   "original_name": "Screenshot_2024-07-07_at_1.44.35_AM.png"
+  }
+ ],
+ "skipped": [
+  "Screenshot_2024-07-07_at_1.44.09_AM.png (page pos 4): tool returned inline only, not saved",
+  "Screenshot_2024-07-07_at_1.44.21_AM.png (page pos 5): tool returned inline only, not saved"
+ ],
+ "embeds": []
+}
