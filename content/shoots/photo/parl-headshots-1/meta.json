@@ -1,0 +1,35 @@
+{
+ "title": "Parl headshots 1",
+ "source_url": "https://app.notion.com/p/ecdb73c7a06b40779c7c448624584914",
+ "properties": {},
+ "images": [
+  {
+   "file": "01.webp",
+   "original_name": "IMG_2231.jpg"
+  },
+  {
+   "file": "02.webp",
+   "original_name": "IMG_2395.jpg"
+  },
+  {
+   "file": "03.webp",
+   "original_name": "IMG_2370.jpg"
+  },
+  {
+   "file": "04.webp",
+   "original_name": "IMG_2340.jpg"
+  },
+  {
+   "file": "05.webp",
+   "original_name": "IMG_2254.jpg"
+  },
+  {
+   "file": "06.webp",
+   "original_name": "IMG_2408.jpg"
+  }
+ ],
+ "skipped": [
+  "IMG_2191.jpg"
+ ],
+ "embeds": []
+}
