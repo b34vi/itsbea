@@ -1,0 +1,34 @@
+{
+ "title": "2019 observations",
+ "source_url": "https://app.notion.com/p/79034c7d016b4462926fad93463db193",
+ "properties": {
+  "Background": "Observations in various places from Visayas to our backyard"
+ },
+ "images": [
+  {
+   "file": "01.webp",
+   "original_name": "IMG_7780.jpg"
+  },
+  {
+   "file": "02.webp",
+   "original_name": "IMG_6795.jpg"
+  },
+  {
+   "file": "03.webp",
+   "original_name": "IMG_5139-2.jpg"
+  },
+  {
+   "file": "04.webp",
+   "original_name": "A8C9BB8B-17CC-4D0A-A2A6-DD978F6F0FF1_2.jpg"
+  },
+  {
+   "file": "05.webp",
+   "original_name": "235D7599-48C9-4CD0-A77D-CD750BAAA599.jpg"
+  }
+ ],
+ "skipped": [
+  "IMG_6955-2.jpg",
+  "Screenshot_2024-04-04_at_10.54.45_PM.png"
+ ],
+ "embeds": []
+}
