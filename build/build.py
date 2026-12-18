@@ -30,14 +30,14 @@ def sets(*dirs):
         for p in sorted((C/g).glob('*/meta.json')):
             s=load(str(p.parent.relative_to(C)));s['g']=g.split('/')[-1] if False else g;out.append(s)
     return out
-def page(path,title,body,desc='Visuals + story. Portfolio of Bea Villalobos.',data=None,extra='',cls=''):
+def page(path,title,body,desc='Visuals + story. Portfolio of Bea Villalobos.',data=None,extra='',cls='',head=''):
     nav=''.join('<a href="/%s/"%s>%s</a>'%(k,' class="on"' if path==k else '',v) for k,v in NAV)
     h='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>%s</title><meta name="description" content="%s"><meta property="og:title" content="%s"><meta property="og:description" content="%s">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><text y='9' font-size='9'>⚪</text></svg>">
-%s<link rel="stylesheet" href="/assets/style.css"></head><body class="%s"><nav><a href="/">%s</a><div class="r">%s</div></nav>
+%s%s<link rel="stylesheet" href="/assets/style.css"></head><body class="%s"><nav><a href="/">%s</a><div class="r">%s</div></nav>
 %s%s<script>window.DATA=%s;</script><script src="/assets/app.js"></script></body></html>'''%(
-        esc(title),esc(desc),esc(title),esc(desc),FONTS,cls,SITE.lower(),nav,body,extra,json.dumps(data or {}))
+        esc(title),esc(desc),esc(title),esc(desc),FONTS,head,cls,SITE.lower(),nav,body,extra,json.dumps(data or {}))
     out=R/path/'index.html' if path else R/'index.html'
     out.parent.mkdir(parents=True,exist_ok=True);out.write_text(h)
 def scatter(items,seed,hrefs=True):
@@ -92,18 +92,24 @@ for i,(sec,rows) in enumerate(A.items(),1):
     body+='</section>'
 page('articles','Articles | Bea Villalobos',body+'</div>')
 # home
+HF='<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Caveat:wght@700&family=DM+Serif+Display:ital@1&family=Fraunces:ital,opsz,wght@1,144,800&family=Gloock&family=Instrument+Serif:ital@1&family=Pacifico&family=Rubik+Mono+One&family=Syne:wght@800&display=swap" rel="stylesheet">'
 home=json.load(open(C/'home/meta.json'))['images']
 hp=['/content/home/'+i['file'] for i in home]
 cov=[s for s in gs+P if s['imgs']]
 random.Random('home').shuffle(cov)
 items=[]
-for k,p in enumerate(hp):items.append(lambda st,p=p:'<div class="t" style="%s"><img loading="lazy" src="%s" alt=""></div>'%(st,p))
-for s in cov[:14]:
+for p in hp:items.append(('',p,''))
+for s in cov[:13]:
     pg='graphics' if s['g'] in('design','illustration') else 'shoots'
-    items.append(lambda st,s=s,pg=pg:'<a class="t" href="/%s/#%s" style="%s"><img loading="lazy" src="%s" alt="%s"></a>'%(pg,s['slug'],st,s['th'][0],esc(s['title'])))
+    items.append(('/%s/#%s'%(pg,s['slug']),s['th'][0],s['title']))
 random.Random('hm').shuffle(items)
-body='<div id="bg"><video muted loop playsinline preload="auto" src="/assets/landing.mp4"></video></div><div class="hero"></div><div class="bl mono">visuals + story</div><div class="scroll"><div class="sc">'+scatter(items,'h')+'</div></div>'
-page('','Bea Villalobos | visuals + story',body,extra='<script>window.HOME=%s</script>'%json.dumps(hp))
+cells=''
+for k,(href,src,alt) in enumerate(items[:28]):
+    r=random.Random('g%d'%k);rot=r.uniform(-4.5,4.5)
+    im='<img loading="lazy" src="%s" alt="%s" style="transform:rotate(%.1fdeg)">'%(src,esc(alt),rot)
+    cells+=('<a class="g" href="%s">%s</a>'%(href,im)) if href else '<div class="g">%s</div>'%im
+body='<div id="bg"><video muted loop playsinline preload="auto" src="/assets/landing.mp4"></video></div><h1 id="nm">Bea Villalobos</h1><div class="hero"></div><div class="bl mono">scroll &darr;</div><div class="scroll"><p class="lead">visuals + story.</p><div class="gd">'+cells+'</div></div>'
+page('','Bea Villalobos | visuals + story',body,head=HF,extra='<script>window.HOME=%s</script>'%json.dumps(hp))
 # about
 me=[p for p in hp if 'self_portrait' in p][0]
 body='''<div class="ab"><img src="%s" alt="Bea Villalobos"><div><p class="b">Growth Marketing Analyst at Jia Financing Inc. UPLB Communication Arts, Magna Cum Laude. 3+ years in graphics, writing, and strategy. Open to creative roles in brand growth &amp; storytelling.</p>

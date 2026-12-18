@@ -41,3 +41,17 @@ if(bg&&window.HOME){
 // local time
 const lt=$('#lt');
 if(lt){const f=()=>lt.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Manila'}).format(new Date())+' PHT';f();setInterval(f,30000)}
+
+// headline font cycling + scroll depth
+const nm=$('#nm');
+if(nm&&bg){
+ const F=[['Fraunces',800,'italic'],['Bagel Fat One',400],['Caveat',700],['Rubik Mono One',400],['Instrument Serif',400,'italic'],['Gloock',400],['Syne',800],['Pacifico',400],['DM Serif Display',400,'italic'],['Martian Mono',400]];
+ const set=f=>{nm.style.fontFamily='"'+f[0]+'",serif';nm.style.fontWeight=f[1];nm.style.fontStyle=f[2]||'normal'};
+ set(F[0]);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  Promise.all(F.map(f=>document.fonts.load((f[2]||'normal')+' '+f[1]+' 60px "'+f[0]+'"').catch(()=>0))).then(()=>{
+   let l=0;const t=()=>{let i;do{i=Math.random()*F.length|0}while(i===l);l=i;set(F[i]);setTimeout(t,260+Math.random()*340)};t()});
+ }
+ const sc=()=>{const p=Math.min(1,scrollY/innerHeight);bg.style.transform='scale('+(1+p*.05)+')';bg.style.filter='brightness('+(1-p*.4)+')';nm.style.opacity=1-p*1.1;nm.style.transform='scale('+(1-p*.06)+')'};
+ addEventListener('scroll',()=>requestAnimationFrame(sc),{passive:true});sc();
+}
